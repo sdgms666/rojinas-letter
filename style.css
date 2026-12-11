@@ -1,0 +1,580 @@
+/* =====================================
+   1. FONTS
+===================================== */
+
+@font-face {
+    font-family: 'BNazanin';
+    src: url('./fonts/BNazanin.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --background: #091711;
+    --green: #163d2d;
+    --gold: #d8b779;
+    --cream: #f3eadb;
+    --red: #943d43;
+    --muted: #a4b1a7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+.ambient-light {
+    position: fixed;
+    width: 650px;
+    height: 650px;
+    background: radial-gradient(
+        circle,
+        rgba(37, 105, 69, .2),
+        transparent 70%
+    );
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 32px 8%;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.nav-date {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+main {
+    position: relative;
+    z-index: 2;
+}
+
+.screen {
+    display: none;
+    min-height: 76vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.screen.active {
+    display: flex;
+    animation: fadeIn .8s ease both;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 28px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 12px var(--gold);
+}
+
+
+/* =====================================
+   2. WELCOME SCREEN
+===================================== */
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 88px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero-title span {
+    display: block;
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 430px;
+    color: var(--muted);
+    line-height: 2;
+    font-size: 14px;
+    margin-bottom: 40px;
+}
+
+.main-button {
+    padding: 17px 28px;
+    border: 1px solid rgba(216, 183, 121, .5);
+    border-radius: 4px;
+    background: rgba(216, 183, 121, .08);
+    color: var(--cream);
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.main-button span {
+    margin-left: 18px;
+    color: var(--gold);
+}
+
+.main-button:hover {
+    background: var(--gold);
+    color: var(--background);
+    transform: translateY(-4px);
+}
+
+.hero-footer {
+    display: flex;
+    gap: 35px;
+    margin-top: 85px;
+    color: #64746a;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* =====================================
+   3. ENVELOPE SCREEN
+===================================== */
+
+.envelope-heading {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(34px, 6vw, 55px);
+    line-height: 1.3;
+    margin-bottom: 18px;
+}
+
+.envelope-heading span {
+    display: block;
+    color: var(--gold);
+    font-style: italic;
+}
+
+.envelope-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 45px;
+}
+
+.envelope-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 25px;
+    transition: transform .3s;
+}
+
+.envelope-button:hover {
+    transform: translateY(-7px);
+}
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 185px;
+    background: #763239;
+    box-shadow: 0 20px 55px rgba(0,0,0,.4);
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #74353b;
+    z-index: 1;
+}
+
+.envelope-paper {
+    position: absolute;
+    z-index: 2;
+    width: 82%;
+    height: 88%;
+    left: 9%;
+    bottom: 5%;
+    background: var(--cream);
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 105px solid #aa5557;
+    z-index: 3;
+    transform-origin: top;
+    transition: transform .7s ease;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        transparent 49.5%,
+        #874047 50%
+    );
+    z-index: 4;
+    pointer-events: none;
+}
+
+.envelope-front::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        45deg,
+        #683037 49.5%,
+        transparent 50%
+    );
+}
+
+.wax-seal {
+    position: absolute;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 35% 30%,
+        #c77870,
+        #8b343b 70%
+    );
+    border: 2px solid rgba(220, 160, 140, .45);
+    color: #f3d9b8;
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    display: grid;
+    place-items: center;
+    left: 50%;
+    top: 53%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    box-shadow: 0 4px 12px #0005;
+}
+
+.envelope-hint {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-top: 15px;
+}
+
+
+/* =====================================
+   4. LETTER REVEAL SCREEN
+===================================== */
+
+.letter-screen {
+    min-height: 1050px;
+    justify-content: flex-start;
+    padding-top: 50px;
+    overflow: hidden;
+}
+
+.letter-scene {
+    position: relative;
+    width: min(680px, 95vw);
+    min-height: 850px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-bottom: 220px;
+}
+
+/* The actual paper */
+
+.letter-paper {
+    position: relative;
+    z-index: 2;
+    width: min(590px, 90vw);
+    min-height: 650px;
+    background: var(--cream);
+    color: #293c30;
+    text-align: left;
+    padding: clamp(25px, 6vw, 60px);
+    box-shadow: 0 20px 70px rgba(0,0,0,.45);
+
+    opacity: 0;
+    transform: translateY(180px) scale(.96);
+
+    animation: none;
+}
+
+.letter-screen.active .letter-paper {
+    animation: paperRise 2s cubic-bezier(.2,.8,.2,1) .25s forwards;
+}
+
+.paper-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #8c806e;
+}
+
+.paper-divider {
+    height: 1px;
+    background: #d5c9b5;
+    margin: 22px 0;
+}
+
+.letter-greeting {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 400;
+    margin: 30px 0;
+}
+
+.letter-content {
+    display: block;
+    width: 100%;
+    color: #293c30;
+
+    font-family: 'BNazanin', Tahoma, Arial, sans-serif;
+    font-size: 25px;
+    line-height: 2.15;
+
+    direction: rtl;
+    text-align: right;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.signature {
+    margin-top: 45px;
+    font-family: 'Playfair Display', serif;
+    color: #293c30;
+}
+
+.signature span {
+    display: block;
+    font-size: 16px;
+}
+
+.signature strong {
+    display: block;
+    font-size: 35px;
+    font-style: italic;
+    color: #8d4545;
+    margin-top: 8px;
+    font-weight: 400;
+}
+
+.paper-footer {
+    text-align: center;
+    margin-top: 45px;
+    padding-top: 20px;
+    border-top: 1px solid #d5c9b5;
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #8c806e;
+}
+
+/* Envelope below the letter */
+
+.letter-envelope {
+    position: absolute;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    width: min(380px, 85vw);
+    height: 210px;
+}
+
+.letter-envelope .envelope-front {
+    background: linear-gradient(
+        135deg,
+        transparent 49.5%,
+        #874047 50%
+    );
+}
+
+.letter-envelope .envelope-front::before {
+    background: linear-gradient(
+        45deg,
+        #683037 49.5%,
+        transparent 50%
+    );
+}
+
+.letter-envelope .wax-seal {
+    top: 55%;
+}
+
+
+/* =====================================
+   5. SNOW
+===================================== */
+
+.snow-container {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 8;
+}
+
+.snowflake {
+    position: absolute;
+    top: -15px;
+    color: white;
+    opacity: .6;
+    animation: snowfall linear infinite;
+}
+
+
+/* =====================================
+   6. FOOTER
+===================================== */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 25px 8%;
+    color: #64746a;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    position: relative;
+    z-index: 9;
+}
+
+
+/* =====================================
+   7. ANIMATIONS
+===================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes paperRise {
+    0% {
+        opacity: 0;
+        transform: translateY(180px) scale(.96);
+    }
+
+    60% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) translateX(40px);
+    }
+}
+
+
+/* =====================================
+   8. MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 25px 6%;
+    }
+
+    .logo {
+        font-size: 9px;
+    }
+
+    .nav-date {
+        font-size: 8px;
+    }
+
+    .hero-footer {
+        gap: 20px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .letter-screen {
+        min-height: 1000px;
+    }
+
+    .letter-paper {
+        padding: 25px 20px;
+        min-height: 600px;
+    }
+
+    .letter-content {
+        font-size: 22px;
+    }
+
+    .letter-greeting {
+        font-size: 29px;
+    }
+
+    .letter-scene {
+        min-height: 900px;
+    }
+
+    .letter-envelope {
+        bottom: 40px;
+    }
+
+}
+.envelope-button.opened .envelope-flap {
+    transform: rotateX(180deg);
+}

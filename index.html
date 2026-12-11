@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Letter for Rojina</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="snow-container" id="snow"></div>
+    <div class="ambient-light"></div>
+
+    <header class="navbar">
+        <div class="logo">✳ A LETTER FOR YOU</div>
+        <div class="nav-date">DECEMBER 2026</div>
+    </header>
+
+    <main>
+
+        <!-- SCREEN 1: WELCOME -->
+
+        <section class="screen active" id="welcome">
+
+            <div class="eyebrow">
+                <span class="status-dot"></span>
+                A LITTLE CHRISTMAS SURPRISE
+            </div>
+
+            <h1 class="hero-title">
+                Merry Christmas,
+                <span>Rojina.</span>
+            </h1>
+
+            <p class="hero-description">
+                Somewhere between the falling snow
+                and the Christmas lights,
+                there's something waiting for you.
+            </p>
+
+            <button class="main-button" id="startButton">
+                Discover your letter
+                <span>↗</span>
+            </button>
+
+            <div class="hero-footer">
+                <span>MADE WITH CARE</span>
+                <span>BY SADEGH</span>
+            </div>
+
+        </section>
+
+
+        <!-- SCREEN 2: ENVELOPE -->
+
+        <section class="screen" id="envelopeScreen">
+
+            <div class="eyebrow">A PERSONAL MESSAGE</div>
+
+            <h2 class="envelope-heading">
+                Something is waiting
+                <span>for you.</span>
+            </h2>
+
+            <p class="envelope-description">
+                You've received a little letter.
+                Tap the envelope to open it.
+            </p>
+
+            <button class="envelope-button" id="envelopeButton"
+                    aria-label="Open your envelope">
+
+                <div class="envelope">
+
+                    <div class="envelope-paper"></div>
+
+                    <div class="envelope-back"></div>
+
+                    <div class="envelope-flap"></div>
+
+                    <div class="envelope-front"></div>
+
+                    <div class="wax-seal">
+                        S
+                    </div>
+
+                </div>
+
+            </button>
+
+            <p class="envelope-hint">
+                CLICK TO OPEN
+            </p>
+
+        </section>
+
+
+        <!-- SCREEN 3: LETTER REVEAL -->
+
+        <section class="screen letter-screen" id="letterScreen">
+
+            <div class="letter-scene" id="letterScene">
+
+                <article class="letter-paper" id="letterPaper">
+
+                    <div class="paper-top">
+                        <span>DECEMBER 2026</span>
+                        <span>♡</span>
+                    </div>
+
+                    <div class="paper-divider"></div>
+
+                    <h2 class="letter-greeting">
+                        Dear Rojina,
+                    </h2>
+
+                    <div class="letter-content" id="letterContent"></div>
+
+                    <div class="signature">
+                        <span>With love,</span>
+                        <strong>Sadegh.</strong>
+                    </div>
+
+                    <div class="paper-footer">
+                        END OF LETTER · CHRISTMAS EDITION
+                    </div>
+
+                </article>
+
+                <div class="envelope letter-envelope">
+
+                    <div class="envelope-back"></div>
+                    <div class="envelope-front"></div>
+
+                    <div class="wax-seal">
+                        S
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+<footer>
+        <span>CHRISTMAS IS A LITTLE MORE SPECIAL THIS YEAR.</span>
+        <span>© SADEGH 2026</span>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
